@@ -18,3 +18,10 @@ describe("GET /api/v1/status", () => {
     expect(banco.opened_connections).toBe(1);
   });
 });
+
+describe("GET /api/v1/status (sem expect)", () => {
+  test("responde em JSON", async () => {
+    const resposta = await fetch(`${urlBase}/api/v1/status`);
+    await resposta.json();
+  });
+});
