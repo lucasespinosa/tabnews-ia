@@ -56,6 +56,10 @@ function desligar(processo) {
 }
 
 export default async function setup(project) {
+  // O `next start` roda em modo produção e não lê o .env.development,
+  // então as credenciais do banco local são carregadas aqui e herdadas pelo servidor.
+  process.loadEnvFile(".env.development");
+
   const porta = await encontrarPortaLivre();
   const urlBase = `http://127.0.0.1:${porta}`;
 
