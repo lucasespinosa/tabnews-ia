@@ -29,3 +29,10 @@
 
 - Toda rota (página ou API) precisa de um teste E2E em `tests/`, espelhando o caminho da rota (ex.: `tests/api/v1/status/get.test.js` para `GET /api/v1/status`).
 - O teste E2E faz requisições HTTP ao servidor de verdade (o `next start` iniciado em `tests/servidor.js`, com a URL obtida via `inject("urlBase")`), que por sua vez acessa o banco Postgres de verdade. Nada de mocks do banco ou de chamar o handler diretamente.
+
+## Fluxo de trabalho (GitHub Flow)
+
+- Nunca faça commit direto na `main`: todo trabalho acontece em uma branch e entra na `main` por meio de um pull request.
+- Antes de criar a branch, atualize a `main` (`git checkout main && git pull`) e crie a nova branch a partir dela.
+- Use nomes de branch descritivos com prefixo do tipo de mudança (ex.: `feat/...`, `fix/...`, `chore/...`, `docs/...`).
+- Depois do merge do PR, apague a branch remota (`git push origin --delete <branch>`) e a local (`git branch -d <branch>`), e volte para a `main` atualizada.
